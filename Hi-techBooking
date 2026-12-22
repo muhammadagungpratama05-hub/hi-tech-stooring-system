@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HI-TECH | Stooring System</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#181818;border-bottom:1px solid #333}
+.logo{font-size:27px;font-weight:900;color:#f5c542}
+.tag{font-size:11px;letter-spacing:3px;color:#aaa}
+.hero{padding:45px 22px;background:linear-gradient(135deg,#242424,#101010)}
+.hero h1{font-size:34px;line-height:1.15}
+.hero h1 span{color:#f5c542}
+.hero p{color:#bbb;line-height:1.6}
+button{border:0;background:#f5c542;padding:15px;border-radius:8px;font-weight:bold;width:100%;font-size:15px}
+.container{padding:22px}
+.card{background:#1c1c1c;padding:20px;border-radius:12px;margin-bottom:18px}
+h2{color:#f5c542}
+label{display:block;margin:15px 0 7px;font-size:14px}
+input,select,textarea{width:100%;padding:13px;background:#292929;border:1px solid #444;border-radius:7px;color:white;font-size:15px}
+footer{text-align:center;padding:25px;color:#888;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">HI-TECH</div>
+<div class="tag">STOORING SYSTEM</div>
+</header>
+
+<section class="hero">
+<h1>Mobil Anda,<br><span>Kami yang Datang.</span></h1>
+<p>Servis kendaraan langsung di lokasi Anda. Praktis, profesional dan terpercaya.</p>
+<button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">BOOKING SERVICE</button>
+</section>
+
+<section class="container">
+<div class="card">
+<h2>LAYANAN KAMI</h2>
+<p>✓ Free Checking</p>
+<p>✓ Ganti Oli</p>
+<p>✓ Perawatan Berkala</p>
+<p>✓ Sistem Pendingin</p>
+<p>✓ Sistem Rem</p>
+<p>✓ Sistem Kelistrikan</p>
+</div>
+
+<div class="card" id="booking">
+<h2>BOOKING SERVICE</h2>
+<form id="bookingForm">
+<label>Nama pelanggan</label>
+<input id="name" required>
+
+<label>Nomor WhatsApp</label>
+<input id="whatsapp" type="tel" required>
+
+<label>Jenis kendaraan</label>
+<input id="vehicle" placeholder="Contoh: Toyota Avanza" required>
+
+<label>Nomor polisi</label>
+<input id="plate" placeholder="B 1234 ABC">
+
+<label>Pilih layanan</label>
+<select id="service" required>
+<option value="">Pilih layanan</option>
+</select>
+
+<label>Alamat pengerjaan</label>
+<textarea id="address" required></textarea>
+
+<label>Jadwal booking</label>
+<input id="date" type="datetime-local" required>
+
+<label>Catatan tambahan</label>
+<textarea id="notes"></textarea>
+
+<button type="submit" id="submit">KIRIM BOOKING</button>
+<p id="message"></p>
+</form>
+</div>
+</section>
+
+<footer>HI-TECH STOORING SYSTEM © 2026</footer>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const supabase = createClient(
+'https://hvwoeeiobrrpbjsrhnvd.supabase.co',
+'sb_publishable_C1hTx7fI4h7TD3PH6suOHA_dAjUsv1t'
+);
+
+const service = document.getElementById('service');
+const message = document.getElementById('message');
+
+async function loadServices(){
+ const {data,error}=await supabase.from('services')
+ .select('id,name').eq('active',true);
+ if(error){message.textContent='Layanan belum dapat dimuat.';return;}
+ data.forEach(s=>{
+  const option=document.createElement('option');
+  option.value=s.id;
+  option.textContent=s.name;
+  service.appendChild(option);
+ });
+}
+loadServices();
+
+document.getElementById('bookingForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const btn=document.getElementById('submit');
+ btn.disabled=true;
+ btn.textContent='MENGIRIM...';
+ const {data,error}=await supabase.rpc('submit_booking',{
+  p_name:document.getElementById('name').value,
+  p_whatsapp:document.getElementById('whatsapp').value,
+  p_vehicle:document.getElementById('vehicle').value,
+  p_plate_number:document.getElementById('plate').value,
+  p_address:document.getElementById('address').value,
+  p_service_id:service.value,
+  p_booking_date:new Date(document.getElementById('date').value).toISOString(),
+  p_notes:document.getElementById('notes').value||null
+ });
+ btn.disabled=false;
+ btn.textContent='KIRIM BOOKING';
+ message.textContent=error?'Booking gagal. Silakan coba lagi.':'Booking berhasil! ID: '+data;
+ if(!error)e.target.reset();
+});
+</script>
+</body>
+</html>

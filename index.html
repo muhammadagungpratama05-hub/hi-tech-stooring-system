@@ -1,52 +1,147 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HI-TECH | Stooring System</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080b10;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252a32}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span,h1 span{color:#b8ff35}
+.tag{font-size:10px;color:#aaa;letter-spacing:3px;margin-top:5px}
+.online{font-size:11px;color:#b8ff35}
+.hero{padding:55px 22px 35px}
+.label{color:#b8ff35;letter-spacing:3px;font-size:11px}
+h1{font-size:43px;line-height:1.12;margin:20px 0}
+.hero p{color:#aaa;line-height:1.7;font-size:14px}
+button{background:#b8ff35;color:#080b10;border:0;border-radius:8px;padding:16px;font-weight:bold;font-size:14px;cursor:pointer}
+.hero button{width:100%;margin-top:25px}
+.section{padding:25px 20px}
+.section h2{font-size:23px;margin-bottom:18px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.service{background:#151a22;border:1px solid #292f39;border-radius:12px;padding:19px 13px}
+.service b{display:block;margin:10px 0 6px}
+.service small{color:#999;line-height:1.5}
+form{background:#151a22;padding:18px;border-radius:12px}
+label{display:block;font-size:13px;color:#ccc;margin-top:13px}
+input,select,textarea{width:100%;padding:14px;margin-top:8px;background:#090d13;border:1px solid #303744;border-radius:7px;color:white;font-size:14px}
+textarea{min-height:90px;resize:vertical}
+form button{width:100%;margin-top:20px}
+button:disabled{opacity:.6}
+footer{text-align:center;padding:30px;color:#777;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<div class="logo">HI-<span>TECH</span></div>
+<div class="tag">STOORING SYSTEM</div>
+</div>
+<div class="online">● ONLINE SERVICE</div>
+</header>
+
+<section class="hero">
+<div class="label">AUTOMOTIVE SERVICE</div>
+<h1>YOUR CAR.<br><span>OUR SERVICE.</span></h1>
+<p>Perawatan dan perbaikan kendaraan langsung di lokasi Anda. Praktis, mudah dan terpercaya.</p>
+<button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">BOOKING SERVICE →</button>
+</section>
+
+<section class="section">
+<h2>Layanan Kami</h2>
+<div class="services">
+<div class="service">🔧<b>Perawatan Berkala</b><small>Servis dan ganti oli</small></div>
+<div class="service">❄️<b>Sistem Pendingin</b><small>AC dan radiator</small></div>
+<div class="service">🛑<b>Sistem Rem</b><small>Pemeriksaan pengereman</small></div>
+<div class="service">⚡<b>Sistem Kelistrikan</b><small>Diagnosa kelistrikan</small></div>
+</div>
+</section>
+
+<section class="section" id="booking">
+<h2>Booking Service</h2>
+<form id="bookingForm">
+<label>Nama Lengkap</label>
+<input id="nama" required placeholder="Nama Anda">
+
+<label>Nomor WhatsApp</label>
+<input id="wa" type="tel" required placeholder="08xxxxxxxxxx">
+
+<label>Nomor Polisi</label>
+<input id="nopol" placeholder="B 1234 ABC">
+
+<label>Jenis Kendaraan</label>
+<input id="kendaraan" placeholder="Contoh: Honda Brio">
+
+<label>Pilih Layanan</label>
+<select id="layanan" required>
+<option value="">Pilih layanan</option>
+<option>Perawatan Berkala</option>
+<option>Sistem Pendingin</option>
+<option>Sistem Rem</option>
+<option>Sistem Kelistrikan</option>
+<option>Lainnya</option>
+</select>
+
+<label>Lokasi Pengerjaan</label>
+<textarea id="lokasi" required placeholder="Alamat lengkap pengerjaan"></textarea>
+
+<button id="submitBtn" type="submit">KIRIM BOOKING →</button>
+</form>
+</section>
+
+<footer>HI-TECH STOORING SYSTEM © 2026</footer>
+
 <script>
-const SUPABASE_URL = 'https://hvwoeeiobrrpbjsrhnvd.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_C1hTx7fI4h7TD3PH6suOHA_dAjUsv1t';
+const SUPABASE_URL='https://hvwoeeiobrrpbjsrhnvd.supabase.co';
+const SUPABASE_KEY='sb_publishable_C1hTx7fI4h7TD3PH6suOHA_dAjUsv1t';
 
-document.getElementById('bookingForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
+document.getElementById('bookingForm').addEventListener('submit',async function(e){
+e.preventDefault();
 
-  const btn = this.querySelector('button[type="submit"]');
-  btn.disabled = true;
-  btn.textContent = 'MENGIRIM...';
+const btn=document.getElementById('submitBtn');
+btn.disabled=true;
+btn.textContent='MENGIRIM...';
 
-  const data = {
-    nama: document.getElementById('nama').value.trim(),
-    whatsapp: document.getElementById('wa').value.trim(),
-    nopol: document.getElementById('nopol').value.trim(),
-    kendaraan: document.getElementById('kendaraan').value.trim(),
-    layanan: document.getElementById('layanan').value,
-    lokasi: document.getElementById('lokasi').value.trim()
-  };
+const data={
+nama:document.getElementById('nama').value.trim(),
+whatsapp:document.getElementById('wa').value.trim(),
+nopol:document.getElementById('nopol').value.trim()||null,
+kendaraan:document.getElementById('kendaraan').value.trim()||null,
+layanan:document.getElementById('layanan').value,
+lokasi:document.getElementById('lokasi').value.trim()
+};
 
-  try {
-    const response = await fetch(
-      SUPABASE_URL + '/rest/v1/bookings',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY,
-          'Prefer': 'return=minimal'
-        },
-        body: JSON.stringify(data)
-      }
-    );
+try{
+const response=await fetch(SUPABASE_URL+'/rest/v1/bookings',{
+method:'POST',
+headers:{
+'apikey':SUPABASE_KEY,
+'Authorization':'Bearer '+SUPABASE_KEY,
+'Content-Type':'application/json',
+'Prefer':'return=minimal'
+},
+body:JSON.stringify(data)
+});
 
-    if (!response.ok) {
-      const error = await response.json();
-      throw new Error(error.message || 'Booking gagal');
-    }
+if(!response.ok){
+const error=await response.json();
+throw new Error(error.message||error.details||'Booking gagal');
+}
 
-    alert('Booking berhasil dikirim! Terima kasih telah memilih Hi-Tech.');
-    this.reset();
+alert('Booking berhasil dikirim ke Hi-Tech!');
+this.reset();
 
-  } catch (error) {
-    alert('Booking gagal: ' + error.message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'KIRIM BOOKING →';
-  }
+}catch(error){
+alert('Booking gagal: '+error.message);
+}finally{
+btn.disabled=false;
+btn.textContent='KIRIM BOOKING →';
+}
 });
 </script>
+</body>
+</html>

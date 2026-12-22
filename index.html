@@ -1,13 +1,107 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hi-Tech Stooring System</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hi-Tech | Stooring System</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080b10;color:#fff;font-family:Arial,sans-serif}
+header{padding:24px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:#b8ff35}
+.tag{color:#aaa;font-size:11px;margin-top:5px}
+.hero{padding:55px 22px 35px}
+.label{color:#b8ff35;font-size:12px;letter-spacing:3px}
+h1{font-size:42px;margin:18px 0 12px;line-height:1.1}
+h1 span{color:#b8ff35}
+.hero p{color:#aaa;line-height:1.7;font-size:14px}
+.button{background:#b8ff35;color:#080b10;padding:15px 22px;border:0;border-radius:8px;font-weight:bold;margin-top:25px;width:100%;font-size:15px}
+.section{padding:25px 20px}
+.section h2{font-size:22px;margin-bottom:18px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.service{background:#151a22;border:1px solid #252c36;padding:20px 14px;border-radius:12px}
+.service b{display:block;margin-bottom:8px}
+.service small{color:#999}
+form{background:#151a22;padding:20px;border-radius:12px}
+input,select,textarea{width:100%;padding:14px;margin:8px 0 15px;background:#090d13;border:1px solid #303744;border-radius:7px;color:white;font-size:14px}
+label{font-size:13px;color:#ccc}
+footer{text-align:center;padding:30px;color:#777;font-size:12px}
+</style>
 </head>
 <body>
-  <h1>HI-TECH</h1>
-  <h2>Stooring System</h2>
-  <p>Solusi servis kendaraan langsung di lokasi Anda.</p>
+<header>
+<div>
+<div class="logo">HI-<span>TECH</span></div>
+<div class="tag">STOORING SYSTEM</div>
+</div>
+<div style="color:#b8ff35;font-size:12px">● ONLINE SERVICE</div>
+</header>
+
+<section class="hero">
+<div class="label">AUTOMOTIVE SERVICE</div>
+<h1>YOUR CAR.<br><span>OUR SERVICE.</span></h1>
+<p>Perawatan dan perbaikan kendaraan langsung di lokasi Anda. Praktis, mudah dan terpercaya.</p>
+<button class="button" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">BOOKING SERVICE →</button>
+</section>
+
+<section class="section">
+<h2>Layanan Kami</h2>
+<div class="services">
+<div class="service">🔧<b>Perawatan Berkala</b><small>Servis dan ganti oli</small></div>
+<div class="service">❄️<b>Sistem Pendingin</b><small>AC dan radiator</small></div>
+<div class="service">🛑<b>Sistem Rem</b><small>Pemeriksaan pengereman</small></div>
+<div class="service">⚡<b>Sistem Kelistrikan</b><small>Diagnosa kelistrikan</small></div>
+</div>
+</section>
+
+<section class="section" id="booking">
+<h2>Booking Service</h2>
+<form id="bookingForm">
+<label>Nama Lengkap</label>
+<input id="nama" placeholder="Nama Anda" required>
+
+<label>Nomor WhatsApp</label>
+<input id="wa" type="tel" placeholder="08xxxxxxxxxx" required>
+
+<label>Nomor Polisi</label>
+<input id="nopol" placeholder="B 1234 ABC">
+
+<label>Jenis Kendaraan</label>
+<input id="kendaraan" placeholder="Contoh: Honda Brio">
+
+<label>Pilih Layanan</label>
+<select id="layanan" required>
+<option value="">Pilih layanan</option>
+<option>Perawatan Berkala</option>
+<option>Sistem Pendingin</option>
+<option>Sistem Rem</option>
+<option>Sistem Kelistrikan</option>
+<option>Lainnya</option>
+</select>
+
+<label>Lokasi Pengerjaan</label>
+<textarea id="lokasi" placeholder="Alamat lengkap pengerjaan" required></textarea>
+
+<button class="button" type="submit">KIRIM BOOKING →</button>
+</form>
+</section>
+
+<footer>HI-TECH STOORING SYSTEM © 2026</footer>
+
+<script>
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+e.preventDefault();
+const nama=document.getElementById('nama').value;
+const wa=document.getElementById('wa').value;
+const nopol=document.getElementById('nopol').value;
+const kendaraan=document.getElementById('kendaraan').value;
+const layanan=document.getElementById('layanan').value;
+const lokasi=document.getElementById('lokasi').value;
+const pesan=`Halo Hi-Tech, saya ingin booking service.%0A%0ANama: ${nama}%0AWA: ${wa}%0ANopol: ${nopol}%0AKendaraan: ${kendaraan}%0ALayanan: ${layanan}%0ALokasi: ${lokasi}`;
+window.open('https://wa.me/?text='+pesan,'_blank');
+});
+</script>
 </body>
 </html>
